@@ -1,0 +1,311 @@
+========================================
+      DAILY SALES REPORT
+========================================
+Date: 2025-12-02
+Generated: 2025-12-02 22:36:11
+----------------------------------------
+SUMMARY:
+  Total Sales: 36
+  Total Items Sold: 6
+  Total Revenue: 135.00
+  Total Discounts Given: 0.00
+  Net Revenue: 135.00
+----------------------------------------
+TOP PRODUCTS SOLD:
+  bbbbbb: 5 units
+  P303: 1 units
+----------------------------------------
+SALES DETAILS:
+  Sale ID: S1
+    Time: 10:33:23
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 10:33:23
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 10:38:15
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 10:38:15
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 11:50:26
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 11:50:26
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 12:47:44
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 12:47:44
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 13:06:08
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 13:06:08
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 13:08:38
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 13:08:38
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 13:08:49
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 13:08:49
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 13:11:59
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 13:11:59
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 13:21:43
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 13:21:43
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: 5555
+    Time: 14:09:18
+    Customer ID: 0
+    Customer Name: Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: ggggg
+    Time: 14:28:34
+    Customer ID: 0
+    Customer Name: bbbb
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: 5555555
+    Time: 14:37:09
+    Customer ID: 0
+    Customer Name: Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 14:37:20
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 14:37:20
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: sssss
+    Time: 14:58:23
+    Customer ID: 0
+    Customer Name: ssssssss
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S1
+    Time: 15:04:11
+    Customer ID: 0
+    Customer Name: Ahmed Ali
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: S2
+    Time: 15:04:11
+    Customer ID: 0
+    Customer Name: Mona Hassan
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: aaaaaaaaaaa
+    Time: 15:05:14
+    Customer ID: 0
+    Customer Name: aaaaaaaaaaaa
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: aaaaaaaaaaaa
+    Time: 15:06:43
+    Customer ID: 0
+    Customer Name: aaaaaaaaaaaa
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: aaaaaaaaaaaa1
+    Time: 15:11:04
+    Customer ID: 0
+    Customer Name: aaaaaaaaaaaa1
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: aaaaaaaaaaaa2
+    Time: 15:11:42
+    Customer ID: 0
+    Customer Name: aaaaaaaaaaaa2
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: amany
+    Time: 17:17:23
+    Customer ID: 0
+    Customer Name: amany
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: amany
+    Time: 17:19:22
+    Customer ID: 0
+    Customer Name: amany
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: zzzzzzzzzz
+    Time: 18:20:26
+    Customer ID: 0
+    Customer Name: zzzzzzzzzz
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: zzzzzzzzzz
+    Time: 18:21:26
+    Customer ID: 0
+    Customer Name: zzzzzzzzzz
+    Items (0):
+    Subtotal: 0.00
+    Total: 0.00
+    ---
+  Sale ID: zzzzzzzzzz3
+    Time: 18:24:26
+    Customer ID: 0
+    Customer Name: zzzzzzzzzz3
+    Items (1):
+      - bbbbbb | cccccc | Qty: 5 | Price: 22.00 | Subtotal: 110.00
+    Subtotal: 110.00
+    Total: 110.00
+    ---
+  Sale ID: zzzzzzzzzz222
+    Time: 18:25:07
+    Customer ID: 0
+    Customer Name: zzzzzzzzzz222
+    Items (1):
+      - P303 | Fresh Milk 1L | Qty: 1 | Price: 25.00 | Subtotal: 25.00
+    Subtotal: 25.00
+    Total: 25.00
+    ---
+========================================
+End of Report
+========================================
