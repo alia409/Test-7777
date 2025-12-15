@@ -9,6 +9,7 @@ import java.util.List;
  */
 public class OffersManager {
     private static final List<Offer> offers = new ArrayList<>();
+    private static final java.nio.file.Path OFFERS_FILE = java.nio.file.Paths.get("Offers.txt");
 
     public static List<Offer> getAll() {
         return new ArrayList<>(offers);
@@ -16,18 +17,70 @@ public class OffersManager {
 
     public static void clearAll() {
         offers.clear();
+        saveToFile();
     }
 
     public static void removeOffer(int index) {
         if (index >= 0 && index < offers.size()) offers.remove(index);
+        saveToFile();
     }
 
     public static void addBuyXGetYOffer(String productId, int buyX, int getY) {
         offers.add(new BuyXGetYOffer(productId, buyX, getY));
+        saveToFile();
     }
 
     public static void addDiscountOffer(String productId, double percent) {
         offers.add(new DiscountOffer(productId, percent));
+        saveToFile();
+    }
+
+    public static void saveToFile() {
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        for (Offer o : offers) {
+            if (o instanceof BuyXGetYOffer) {
+                BuyXGetYOffer b = (BuyXGetYOffer) o;
+                lines.add(String.format("BUYXGETY,%s,%d,%d", b.productId, b.buyX, b.getY));
+            } else if (o instanceof DiscountOffer) {
+                DiscountOffer d = (DiscountOffer) o;
+                lines.add(String.format("DISCOUNT,%s,%.2f", d.productId, d.percent));
+            }
+        }
+        try {
+            java.nio.file.Files.write(OFFERS_FILE, lines, java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.TRUNCATE_EXISTING);
+        } catch (java.io.IOException ex) {
+            System.err.println("Failed to save offers file: " + ex.getMessage());
+        }
+    }
+
+    public static void loadFromFile() {
+        offers.clear();
+        if (!java.nio.file.Files.exists(OFFERS_FILE)) return;
+        try {
+            java.util.List<String> lines = java.nio.file.Files.readAllLines(OFFERS_FILE);
+            for (String line : lines) {
+                if (line == null || line.trim().isEmpty()) continue;
+                String[] parts = line.split(",");
+                if (parts.length == 0) continue;
+                String type = parts[0].trim().toUpperCase();
+                try {
+                    if ("BUYXGETY".equals(type) && parts.length >= 4) {
+                        String pid = parts[1].trim();
+                        int buy = Integer.parseInt(parts[2].trim());
+                        int get = Integer.parseInt(parts[3].trim());
+                        offers.add(new BuyXGetYOffer(pid, buy, get));
+                    } else if ("DISCOUNT".equals(type) && parts.length >= 3) {
+                        String pid = parts[1].trim();
+                        double pct = Double.parseDouble(parts[2].trim());
+                        offers.add(new DiscountOffer(pid, pct));
+                    }
+                } catch (Exception ignore) {
+                    // skip malformed line
+                }
+            }
+        } catch (java.io.IOException ex) {
+            System.err.println("Failed to load offers file: " + ex.getMessage());
+        }
     }
 
     /**

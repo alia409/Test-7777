@@ -76,6 +76,8 @@ public class GUI {
         outputArea = new TextArea();
         outputArea.setEditable(false);
         outputArea.setWrapText(true);
+        // load offers from file so they persist across runs
+        OffersManager.loadFromFile();
 
         // --- Product controls ---
         lblProdSection = new Label("Add / Manage Products");
