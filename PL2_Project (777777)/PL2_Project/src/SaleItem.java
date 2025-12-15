@@ -14,6 +14,14 @@ public class SaleItem {
         this.priceAtSale = product.getSellingPrice();
     }
 
+    // Constructor that allows overriding the unit price at sale time (e.g., for discounts or freebies)
+    public SaleItem(Product product, int quantity, double priceAtSale) {
+        this.itemId = idCounter++;
+        this.product = product;
+        this.quantity = quantity;
+        this.priceAtSale = priceAtSale;
+    }
+
     public int getItemId() { return itemId; }
     public Product getProduct() { return product; }
     public int getQuantity() { return quantity; }

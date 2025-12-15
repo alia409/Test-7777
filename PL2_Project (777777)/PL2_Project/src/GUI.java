@@ -43,6 +43,7 @@ public class GUI {
     private Button btnShowProducts;
     private Button btnShowSales;
     private Button btnShowCustomers;
+    private Button btnOffers;
     private Button btnGenerateReceipt;
     private Button btnDailyReport;
     private Button btnExit;
@@ -133,6 +134,7 @@ public class GUI {
         btnShowProducts = new Button("Show Products");
         btnShowSales = new Button("Show Sales");
         btnShowCustomers = new Button("Show Customers");
+        btnOffers = new Button("Offers");
         btnGenerateReceipt = new Button("Print Receipt");
         btnDailyReport = new Button("Daily Report");
         btnExit = new Button("Exit");
@@ -141,12 +143,15 @@ public class GUI {
         btnShowProducts.setPrefWidth(sideButtonWidth);
         btnShowSales.setPrefWidth(sideButtonWidth);
         btnShowCustomers.setPrefWidth(sideButtonWidth);
+        btnOffers.setPrefWidth(sideButtonWidth);
         btnGenerateReceipt.setPrefWidth(sideButtonWidth);
         btnDailyReport.setPrefWidth(sideButtonWidth);
         btnToggleTheme = new Button(darkMode ? "Light" : "Dark");
         btnToggleTheme.setPrefWidth(sideButtonWidth);
         btnExit.setPrefWidth(sideButtonWidth);
         btnExit.setOnAction(e -> primaryStage.close());
+
+        btnOffers.setOnAction(e -> openOffersWindow());
 
         // --- Styling for buttons ---
         String primaryButtonStyle = "-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"
@@ -284,9 +289,9 @@ public class GUI {
             applyTheme();
         });
 
-        leftMenu = new VBox(8, btnShowProducts, btnShowSales, btnShowCustomers,
-                new Separator(), btnGenerateReceipt, btnDailyReport,
-                new Separator(), btnToggleTheme, new Separator(), btnExit);
+        leftMenu = new VBox(8, btnShowProducts, btnShowSales, btnShowCustomers, btnOffers,
+            new Separator(), btnGenerateReceipt, btnDailyReport,
+            new Separator(), btnToggleTheme, new Separator(), btnExit);
         leftMenu.setPadding(new Insets(12));
 
         centerContent = new VBox(10,
@@ -561,6 +566,12 @@ public class GUI {
             outputArea.appendText("No valid items were added to the sale.\n");
             return;
         }
+        // Apply active offers automatically before finalizing the sale
+        java.util.List<String> appliedOffers = OffersManager.applyOffers(sale);
+        for (String msg : appliedOffers) {
+            outputArea.appendText("Offer applied: " + msg + "\n");
+        }
+
         // try to finish sale (will validate stock and availability)
         if (!finishSale(sale, outputArea)) {
             return; // do not save or update files if sale failed
@@ -1165,6 +1176,130 @@ public class GUI {
         Scene scene = new Scene(root, 700, 600);
         reportStage.setScene(scene);
         reportStage.show();
+    }
+
+    /**
+     * Open the Offers manager window which allows creating BuyXGetY or Discount offers.
+     */
+    private void openOffersWindow() {
+        Stage offersStage = new Stage();
+        offersStage.setTitle("Offers Manager");
+
+        Button btnBuyXGetY = new Button("Buy X Get Y");
+        Button btnDiscount = new Button("Discount %");
+        ListView<String> lvOffers = new ListView<>();
+        lvOffers.setPrefHeight(200);
+        // populate
+        refreshOffersList(lvOffers);
+
+        Button btnRemove = new Button("Remove Selected");
+        btnRemove.setOnAction(e -> {
+            int idx = lvOffers.getSelectionModel().getSelectedIndex();
+            if (idx >= 0) {
+                OffersManager.removeOffer(idx);
+                refreshOffersList(lvOffers);
+            }
+        });
+
+        btnBuyXGetY.setOnAction(e -> openBuyXGetYWindow(lvOffers));
+        btnDiscount.setOnAction(e -> openDiscountWindow(lvOffers));
+
+        HBox topBtns = new HBox(10, btnBuyXGetY, btnDiscount, btnRemove);
+        topBtns.setAlignment(Pos.CENTER_LEFT);
+
+        VBox root = new VBox(10, topBtns, new Label("Active Offers:"), lvOffers);
+        root.setPadding(new Insets(10));
+
+        Scene scene = new Scene(root, 480, 320);
+        offersStage.setScene(scene);
+        offersStage.show();
+    }
+
+    private void refreshOffersList(ListView<String> lv) {
+        java.util.List<OffersManager.Offer> all = OffersManager.getAll();
+        java.util.List<String> repr = new java.util.ArrayList<>();
+        for (OffersManager.Offer o : all) repr.add(o.describe());
+        lv.getItems().setAll(repr);
+    }
+
+    private void openBuyXGetYWindow(ListView<String> refreshTarget) {
+        Stage st = new Stage();
+        st.setTitle("Create Buy X Get Y Offer");
+
+        TextField tfProd = new TextField();
+        tfProd.setPromptText("Product ID (e.g., P101)");
+        TextField tfBuy = new TextField();
+        tfBuy.setPromptText("Buy X");
+        TextField tfGet = new TextField();
+        tfGet.setPromptText("Get Y (free)");
+        Button btnAdd = new Button("Add Offer");
+        Label status = new Label();
+
+        btnAdd.setOnAction(e -> {
+            String pid = tfProd.getText().trim();
+            int buyX = 0;
+            int getY = 0;
+            try {
+                buyX = Integer.parseInt(tfBuy.getText().trim());
+                getY = Integer.parseInt(tfGet.getText().trim());
+            } catch (Exception ex) {
+                status.setText("Invalid numbers for Buy X / Get Y");
+                return;
+            }
+            if (pid.isEmpty() || buyX <= 0 || getY < 0) {
+                status.setText("Please enter valid product id and positive buy count.");
+                return;
+            }
+            OffersManager.addBuyXGetYOffer(pid, buyX, getY);
+            status.setText("Offer added.");
+            if (refreshTarget != null) refreshOffersList(refreshTarget);
+        });
+
+        HBox row = new HBox(8, tfProd, tfBuy, tfGet, btnAdd);
+        row.setAlignment(Pos.CENTER_LEFT);
+        VBox root = new VBox(8, row, status);
+        root.setPadding(new Insets(10));
+        Scene scene = new Scene(root, 540, 120);
+        st.setScene(scene);
+        st.show();
+    }
+
+    private void openDiscountWindow(ListView<String> refreshTarget) {
+        Stage st = new Stage();
+        st.setTitle("Create Discount Offer");
+
+        TextField tfProd = new TextField();
+        tfProd.setPromptText("Product ID (e.g., P101)");
+        TextField tfPercent = new TextField();
+        tfPercent.setPromptText("Discount % (0-100)");
+        Button btnAdd = new Button("Add Offer");
+        Label status = new Label();
+
+        btnAdd.setOnAction(e -> {
+            String pid = tfProd.getText().trim();
+            double pct = 0.0;
+            try {
+                pct = Double.parseDouble(tfPercent.getText().trim());
+            } catch (Exception ex) {
+                status.setText("Invalid percent value.");
+                return;
+            }
+            if (pid.isEmpty() || pct < 0 || pct > 100) {
+                status.setText("Enter valid product id and percent 0-100.");
+                return;
+            }
+            OffersManager.addDiscountOffer(pid, pct);
+            status.setText("Discount offer added.");
+            if (refreshTarget != null) refreshOffersList(refreshTarget);
+        });
+
+        HBox row = new HBox(8, tfProd, tfPercent, btnAdd);
+        row.setAlignment(Pos.CENTER_LEFT);
+        VBox root = new VBox(8, row, status);
+        root.setPadding(new Insets(10));
+        Scene scene = new Scene(root, 520, 120);
+        st.setScene(scene);
+        st.show();
     }
 }
 
